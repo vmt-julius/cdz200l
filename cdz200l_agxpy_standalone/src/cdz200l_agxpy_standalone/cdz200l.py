@@ -172,7 +172,10 @@ def attach_tracks(bulldozer: agxSDK.Assembly):
         imp.setMaxAngleMergeCondition(1e-4)
         imp.setContactReduction(agxVehicle.TrackInternalMergeProperties.MODERATE)
         imp.setLockToReachMergeConditionCompliance(1e-11)
-        imp.setLockToReachMergeConditionAttenuation(3)
+        if agx.agxGetMajorVersion() >= 50:
+            imp.setLockToReachMergeConditionAttenuation(3)
+        else:
+            imp.setLockToReachMergeConditionDamping(0.05)
 
         # --- Reduced order model properties ---
         # reduced_order_properties: agxVehicle.ReducedOrderTrackProperties = track_implementation.asReducedOrder().getProperties()
